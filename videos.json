@@ -118,5 +118,17 @@
         "duration": "",
         "thumb": "videos/c1_2_neurinoma_cover.jpg",
         "poster": "videos/c1_2_neurinoma_cover.jpg"
+    },
+    {
+        "id": "video-010",
+        "title": "改良Kawase入路切除左侧巨大岩斜脑膜瘤",
+        "category": "brain",
+        "source": "bilibili",
+        "url": "https://www.bilibili.com/video/BV17c1YzDEYe/",
+        "desc": "改良 Kawase 入路切除左侧巨大岩斜脑膜瘤。B站视频原名：12月1日；UP主：脑科波博士。",
+        "date": "2026-12-01",
+        "duration": "1:31",
+        "thumb": "videos/kawase_petroclival_meningioma_cover.jpg",
+        "poster": "videos/kawase_petroclival_meningioma_cover.jpg"
     }
 ]
