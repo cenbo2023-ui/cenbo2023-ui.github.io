@@ -3,12 +3,12 @@
  * 部署后首次访问会安装并缓存；之后资源更新请把下方 CACHE 版本号 +1（如 v1→v2），
  * 旧缓存会在 activate 阶段自动清理。
  */
-const CACHE = 'cenbo-site-v2';
+const CACHE = 'cenbo-site-v3';
 const CORE = [
   './',
   'index.html',
   'style.css?v=20261104a',
-  'main.js?v=20261104a',
+  'main.js?v=20261216a',
   'videos.json',
   'DSC_7533.jpg',
   'wechat_qr.jpg',
@@ -47,7 +47,12 @@ function cachePut(req, res) {
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
-  if (new URL(req.url).origin !== self.location.origin) return;
+  var url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  // 视频分片 / 范围请求不走缓存：否则 stale-while-revalidate 会重复拉取大文件，拖慢播放
+  if (/\.(mp4|m3u8|ts|webm|mov|ogg|m4v)(\?|$)/i.test(url.pathname)) return;
+  if (req.headers.has('range')) return;
 
   if (req.mode === 'navigate') {
     // 页面导航：网络优先，离线/失败回退到缓存首页

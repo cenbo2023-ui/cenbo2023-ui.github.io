@@ -322,20 +322,67 @@ function setupVideoSpeed() {
 }
 
 // ============ 视频多源回退 ============
+// 主源慢但不报错时也要能切换：加入首帧超时 watchdog，保持清晰度不变
 function setupVideoSourceFallback(elId, sources) {
     const v = document.getElementById(elId);
-    if (!v) return;
+    if (!v || !Array.isArray(sources) || !sources.length) return;
+
     let idx = 0;
-    v.src = sources[0];
-    v.addEventListener('error', function onErr() {
+    let watchdog = null;
+    let switching = false;
+    const START_TIMEOUT = 5000; // 5 秒内首帧未就绪则切换下一源
+
+    function clearWatchdog() {
+        if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+    }
+    function armWatchdog() {
+        clearWatchdog();
+        watchdog = setTimeout(function () {
+            if (v.readyState < 2 && idx < sources.length - 1) switchSource('首帧超时');
+        }, START_TIMEOUT);
+    }
+    function onReady() {
+        if (v.readyState >= 2) clearWatchdog();
+    }
+    function onErr() {
+        switchSource('加载失败');
+    }
+    function onStalled() {
+        if (v.readyState < 2) switchSource('长时间无数据');
+    }
+    function bind() {
+        v.addEventListener('error', onErr);
+        v.addEventListener('canplay', onReady);
+        v.addEventListener('playing', onReady);
+        v.addEventListener('stalled', onStalled);
+    }
+    function unbind() {
+        v.removeEventListener('error', onErr);
+        v.removeEventListener('canplay', onReady);
+        v.removeEventListener('playing', onReady);
+        v.removeEventListener('stalled', onStalled);
+    }
+    function switchSource(reason) {
+        if (switching || idx >= sources.length - 1) return;
+        switching = true;
+        const wasPlaying = !v.paused;
         idx++;
-        if (idx < sources.length) {
-            console.warn('视频源加载失败，自动切换至备用源:', sources[idx]);
-            v.src = sources[idx];
-        } else {
-            v.removeEventListener('error', onErr);
-        }
-    });
+        console.warn('视频源切换（' + reason + '）:', sources[idx]);
+        unbind();
+        clearWatchdog();
+        v.pause();
+        v.removeAttribute('src');
+        v.load();
+        v.src = sources[idx];
+        bind();
+        switching = false;
+        armWatchdog();
+        if (wasPlaying) v.play().catch(function () {});
+    }
+
+    bind();
+    v.src = sources[0];
+    armWatchdog();
 }
 
 // ============ 视频加载提示（消除黑屏转圈观感） ============
@@ -367,9 +414,11 @@ function initHlsPlayer(video) {
         }
     }
 
-    const CDN_HOSTS = ['cdn.jsdelivr.net', 'fastly.jsdelivr.net', 'gcore.jsdelivr.net'];
+    // 实测 gcore 镜像在部分网络下首包更快，fastly 较慢，放到最后兜底
+    const CDN_HOSTS = ['gcore.jsdelivr.net', 'cdn.jsdelivr.net', 'fastly.jsdelivr.net'];
     let cdnIdx = 0;
     let hls = null;
+    window._hlsFragTimer = null;
 
     function m3u8Url() {
         let u = video.url;
@@ -385,6 +434,7 @@ function initHlsPlayer(video) {
 
     function startHls() {
         if (hls) { try { hls.destroy(); } catch (e) {} }
+        if (window._hlsFragTimer) { clearTimeout(window._hlsFragTimer); window._hlsFragTimer = null; }
         hls = new window.Hls({
             // 更快出首帧 + 抗网络抖动
             maxBufferLength: 20,
@@ -405,13 +455,28 @@ function initHlsPlayer(video) {
         window._hlsInstance = hls;
         hls.loadSource(m3u8Url());
         hls.attachMedia(v);
+        hls.on(window.Hls.Events.FRAG_LOADED, function () {
+            if (window._hlsFragTimer) { clearTimeout(window._hlsFragTimer); window._hlsFragTimer = null; }
+        });
         hls.on(window.Hls.Events.MANIFEST_PARSED, function () {
             // 锁定最高画质，保证加速播放时画面依然清晰（避免自适应降码率导致变糊）
             try {
-                if (hls.levels && hls.levels.length) hls.currentLevel = hls.levels.length - 1;
+                if (hls.levels && hls.levels.length) {
+                    hls.autoLevelCapping = -1;
+                    hls.currentLevel = hls.levels.length - 1;
+                }
             } catch (e) {}
             v.play().catch(() => {});
         });
+        // 首帧迟迟不来也切镜像，不干等慢节点（画质不变，只换传输线路）
+        window._hlsFragTimer = setTimeout(function () {
+            window._hlsFragTimer = null;
+            if (v.readyState >= 2 || v.currentTime > 0) return;
+            if (cdnIdx >= CDN_HOSTS.length - 1) return;
+            cdnIdx++;
+            console.warn('HLS 首帧超时，切换 CDN 镜像:', CDN_HOSTS[cdnIdx]);
+            startHls();
+        }, 6000);
         hls.on(window.Hls.Events.ERROR, function (evt, data) {
             if (!data || !data.fatal) return;
             if (data.type === window.Hls.ErrorTypes.NETWORK_ERROR) {
@@ -426,6 +491,7 @@ function initHlsPlayer(video) {
                     data.details === window.Hls.ErrorDetails.MANIFEST_PARSING_ERROR) {
                     try { hls.destroy(); } catch (e) {}
                     window._hlsInstance = null;
+                    if (window._hlsFragTimer) { clearTimeout(window._hlsFragTimer); window._hlsFragTimer = null; }
                     useFallback();
                     return;
                 }
@@ -435,6 +501,7 @@ function initHlsPlayer(video) {
             } else {
                 try { hls.destroy(); } catch (e) {}
                 window._hlsInstance = null;
+                if (window._hlsFragTimer) { clearTimeout(window._hlsFragTimer); window._hlsFragTimer = null; }
                 useFallback();
             }
         });
@@ -461,6 +528,10 @@ function closeVideoModal() {
     if (window._hlsInstance) {
         try { window._hlsInstance.destroy(); } catch (e) {}
         window._hlsInstance = null;
+    }
+    if (window._hlsFragTimer) {
+        clearTimeout(window._hlsFragTimer);
+        window._hlsFragTimer = null;
     }
     hideVideoLoading();
     modal.classList.remove('active');

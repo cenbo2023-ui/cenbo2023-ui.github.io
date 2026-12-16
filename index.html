@@ -20,6 +20,10 @@
 
     <link rel="preload" as="image" href="hospital-hero-800.avif" type="image/avif" media="(max-width: 768px)" fetchpriority="high">
     <link rel="preload" as="image" href="hospital-hero-1600.avif" type="image/avif" media="(min-width: 769px)" fetchpriority="high">
+    <!-- 自托管视频 CDN 预连接：提前完成 DNS/TLS，缩短首包时间 -->
+    <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="dns-prefetch" href="https://cenbo2023-ui.github.io">
     <link rel="stylesheet" href="style.css?v=20261104a">
 
   <style>
@@ -1266,7 +1270,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js" defer></script>
-    <script src="main.js?v=20261104a" defer></script>
+    <script src="main.js?v=20261216a" defer></script>
 
 <script>
 
