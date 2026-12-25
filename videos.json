@@ -1,134 +1,279 @@
 [
+
     {
+
         "id": "video-001",
+
         "title": "高颈段海绵状血管瘤切除",
+
         "category": "spine",
+
         "source": "bilibili",
+
         "url": "https://www.bilibili.com/video/BV1zdMQ6NEWF/",
+
         "desc": "高颈段脊髓髓内海绵状血管瘤显微外科切除手术。海绵状血管瘤是中枢神经系统常见的血管畸形，位于高颈段脊髓髓内时手术风险极高，需要在保护脊髓功能的前提下实现病灶全切。",
+
         "date": "2026-08-03",
+
         "duration": ""
+
     },
+
     {
+
         "id": "video-002",
+
         "title": "高颈段室管膜瘤切除",
+
         "category": "spine",
+
         "source": "self",
+
         "url": "https://gcore.jsdelivr.net/gh/cenbo2023-ui/cenbo2023-ui.github.io@main/videos/hls/cervical_ependymoma_2/index.m3u8",
+
         "desc": "高颈段脊髓髓内室管膜瘤显微外科切除手术。室管膜瘤是起源于脊髓中央管室管膜细胞的常见髓内肿瘤，高颈段位置毗邻延髓生命中枢，手术需在神经电生理监测下精细分离肿瘤与正常脊髓边界，实现最大限度安全切除。本站自托管 1080p 高清视频（HLS 自适应流 + CDN 加速，电脑与手机端均可流畅播放）。",
+
         "date": "2026-11-13",
+
         "duration": "2:59",
+
         "hls": true,
+
         "fallback": "videos/cervical_ependymoma_2.mp4",
+
         "sources": [
+
             "https://gcore.jsdelivr.net/gh/cenbo2023-ui/cenbo2023-ui.github.io@main/videos/cervical_ependymoma_2.mp4",
+
             "https://cdn.jsdelivr.net/gh/cenbo2023-ui/cenbo2023-ui.github.io@main/videos/cervical_ependymoma_2.mp4",
+
             "videos/cervical_ependymoma_2.mp4"
+
         ],
+
         "poster": "videos/hls/cervical_ependymoma_2/poster.jpg"
+
     },
+
     {
+
         "id": "video-003",
+
         "title": "鞍结节脑膜瘤切除",
+
         "category": "brain",
+
         "source": "bilibili",
+
         "url": "https://www.bilibili.com/video/BV1Lq4R6UERB/",
+
         "desc": "鞍结节脑膜瘤显微外科切除手术，介绍额外侧入路手术技巧。鞍结节脑膜瘤起源于鞍结节区，毗邻视神经、视交叉、颈内动脉及垂体柄等重要结构，额外侧入路路径短、脑组织牵拉轻，可早期显露肿瘤基底并保护视路功能。",
+
         "date": "2026-08-28",
+
         "duration": "3:30"
+
     },
+
     {
+
         "id": "video-004",
+
         "title": "巨大天幕及中颅窝底脑膜瘤切除",
+
         "category": "brain",
+
         "source": "self",
+
         "url": "https://gcore.jsdelivr.net/gh/cenbo2023-ui/cenbo2023-ui.github.io@main/videos/hls/tentorium_meningioma/index.m3u8",
+
         "hls": true,
+
         "fallback": "videos/tentorium_meningioma.mp4",
+
         "sources": [
+
             "https://gcore.jsdelivr.net/gh/cenbo2023-ui/cenbo2023-ui.github.io@main/videos/tentorium_meningioma.mp4",
+
             "https://cdn.jsdelivr.net/gh/cenbo2023-ui/cenbo2023-ui.github.io@main/videos/tentorium_meningioma.mp4",
+
             "videos/tentorium_meningioma.mp4"
+
         ],
+
         "desc": "巨大天幕及中颅窝底脑膜瘤显微外科切除手术。肿瘤巨大且累及天幕裂孔区与中颅窝底，毗邻脑干、颞叶及重要血管神经，术中需精细分离肿瘤与脑组织界面、妥善处理肿瘤基底血供，在保护神经功能的前提下实现肿瘤全切。本站自托管 1080p 高清视频（HLS 自适应流 + CDN 加速，电脑与手机端均可流畅播放）。",
+
         "date": "2026-11-04",
+
         "duration": "4:26",
+
         "poster": "videos/hls/tentorium_meningioma/poster.jpg"
+
     },
+
     {
+
         "id": "video-005",
+
         "title": "岩斜脑膜瘤切除",
+
         "category": "brain",
+
         "source": "bilibili",
+
         "url": "https://www.bilibili.com/video/BV1idb36vEBS/",
+
         "desc": "岩斜区脑膜瘤显微外科切除手术。岩斜区脑膜瘤起源于岩骨-斜坡硬膜交界处，生长于颅底中央，深面紧邻脑干，周缘环绕海绵窦、颈内动脉及多组颅神经，手术显露困难、风险极高，需在保护神经血管功能的前提下实现肿瘤最大程度安全切除。",
+
         "date": "2026-09-08",
+
         "duration": ""
+
     },
+
     {
+
         "id": "video-006",
+
         "title": "枕颈交界脑膜瘤切除",
+
         "category": "brain",
+
         "source": "bilibili",
+
         "url": "https://www.bilibili.com/video/BV1FbWw6vEZ3/",
+
         "desc": "枕颈交界区脑膜瘤显微外科切除手术。枕颈交界区脑膜瘤位于颅颈移行部位，深面紧邻延髓及小脑下后动脉等重要结构，周缘环绕椎动脉、基底动脉及后组颅神经，手术空间狭小、风险极高，需在保护延髓功能与椎动脉血供的前提下实现肿瘤最大程度安全切除。",
+
         "date": "2026-10-13",
+
         "duration": ""
+
     },
+
     {
+
         "id": "video-007",
+
         "title": "神经内镜经蝶垂体瘤切除",
+
+        "category": "endoscope",
+
+        "source": "self",
+
+        "url": "https://gcore.jsdelivr.net/gh/cenbo2023-ui/cenbo2023-ui.github.io@main/videos/endoscope_pituitary.mp4",
+
+        "sources": [
+
+            "https://gcore.jsdelivr.net/gh/cenbo2023-ui/cenbo2023-ui.github.io@main/videos/endoscope_pituitary.mp4",
+
+            "https://cdn.jsdelivr.net/gh/cenbo2023-ui/cenbo2023-ui.github.io@main/videos/endoscope_pituitary.mp4",
+
+            "videos/endoscope_pituitary.mp4"
+
+        ],
+
+        "desc": "神经内镜经蝶垂体瘤切除。本站自托管高清视频（经 CDN 加速，电脑与手机端均可快速播放）。",
+
+        "date": "2026-10-23",
+
+        "duration": "2:46",
+
+        "poster": "videos/endoscope_pituitary_poster.jpg"
+
+    },
+
+    {
+
+        "id": "video-008",
+
+        "title": "中央区脑膜瘤切除",
+
+        "category": "brain",
+
+        "source": "self",
+
+        "url": "https://gcore.jsdelivr.net/gh/cenbo2023-ui/cenbo2023-ui.github.io@main/videos/central_meningioma_resection.mp4",
+
+        "sources": [
+
+            "https://gcore.jsdelivr.net/gh/cenbo2023-ui/cenbo2023-ui.github.io@main/videos/central_meningioma_resection.mp4",
+
+            "https://cdn.jsdelivr.net/gh/cenbo2023-ui/cenbo2023-ui.github.io@main/videos/central_meningioma_resection.mp4",
+
+            "videos/central_meningioma_resection.mp4"
+
+        ],
+
+        "desc": "中央区脑膜瘤显微外科切除手术。本站自托管高清视频（经 CDN 加速，电脑与手机端均可快速播放）。",
+
+        "date": "2026-11-03",
+
+        "duration": "1:41",
+
+        "poster": "videos/central_meningioma_resection_poster.jpg"
+
+    },
+
+    {
+
+        "id": "video-009",
+
+        "title": "C1-2神经鞘瘤切除",
+
+        "category": "spine",
+
+        "source": "bilibili",
+
+        "url": "https://www.bilibili.com/video/BV1BUst66EtV/",
+
+        "desc": "C1-2 神经鞘瘤显微外科切除手术视频。",
+
+        "date": "2026-11-20",
+
+        "duration": "",
+
+        "thumb": "videos/c1_2_neurinoma_cover.jpg",
+
+        "poster": "videos/c1_2_neurinoma_cover.jpg"
+
+    },
+
+    {
+
+        "id": "video-010",
+
+        "title": "改良Kawase入路切除左侧巨大岩斜脑膜瘤",
+
+        "category": "brain",
+
+        "source": "bilibili",
+
+        "url": "https://www.bilibili.com/video/BV17c1YzDEYe/",
+
+        "desc": "改良 Kawase 入路切除左侧巨大岩斜脑膜瘤。B站视频原名：12月1日；UP主：脑科波博士。",
+
+        "date": "2026-12-01",
+
+        "duration": "1:31",
+
+        "thumb": "videos/kawase_petroclival_meningioma_cover.jpg",
+
+        "poster": "videos/kawase_petroclival_meningioma_cover.jpg"
+
+    },
+{
+        "id": "video-011",
+        "title": "神经内镜经鼻脊索瘤切除",
         "category": "endoscope",
         "source": "self",
-        "url": "https://gcore.jsdelivr.net/gh/cenbo2023-ui/cenbo2023-ui.github.io@main/videos/endoscope_pituitary.mp4",
-        "sources": [
-            "https://gcore.jsdelivr.net/gh/cenbo2023-ui/cenbo2023-ui.github.io@main/videos/endoscope_pituitary.mp4",
-            "https://cdn.jsdelivr.net/gh/cenbo2023-ui/cenbo2023-ui.github.io@main/videos/endoscope_pituitary.mp4",
-            "videos/endoscope_pituitary.mp4"
-        ],
-        "desc": "神经内镜经蝶垂体瘤切除。本站自托管高清视频（经 CDN 加速，电脑与手机端均可快速播放）。",
-        "date": "2026-10-23",
-        "duration": "2:46",
-        "poster": "videos/endoscope_pituitary_poster.jpg"
-    },
-    {
-        "id": "video-008",
-        "title": "中央区脑膜瘤切除",
-        "category": "brain",
-        "source": "self",
-        "url": "https://gcore.jsdelivr.net/gh/cenbo2023-ui/cenbo2023-ui.github.io@main/videos/central_meningioma_resection.mp4",
-        "sources": [
-            "https://gcore.jsdelivr.net/gh/cenbo2023-ui/cenbo2023-ui.github.io@main/videos/central_meningioma_resection.mp4",
-            "https://cdn.jsdelivr.net/gh/cenbo2023-ui/cenbo2023-ui.github.io@main/videos/central_meningioma_resection.mp4",
-            "videos/central_meningioma_resection.mp4"
-        ],
-        "desc": "中央区脑膜瘤显微外科切除手术。本站自托管高清视频（经 CDN 加速，电脑与手机端均可快速播放）。",
-        "date": "2026-11-03",
-        "duration": "1:41",
-        "poster": "videos/central_meningioma_resection_poster.jpg"
-    },
-    {
-        "id": "video-009",
-        "title": "C1-2神经鞘瘤切除",
-        "category": "spine",
-        "source": "bilibili",
-        "url": "https://www.bilibili.com/video/BV1BUst66EtV/",
-        "desc": "C1-2 神经鞘瘤显微外科切除手术视频。",
-        "date": "2026-11-20",
-        "duration": "",
-        "thumb": "videos/c1_2_neurinoma_cover.jpg",
-        "poster": "videos/c1_2_neurinoma_cover.jpg"
-    },
-    {
-        "id": "video-010",
-        "title": "改良Kawase入路切除左侧巨大岩斜脑膜瘤",
-        "category": "brain",
-        "source": "bilibili",
-        "url": "https://www.bilibili.com/video/BV17c1YzDEYe/",
-        "desc": "改良 Kawase 入路切除左侧巨大岩斜脑膜瘤。B站视频原名：12月1日；UP主：脑科波博士。",
-        "date": "2026-12-01",
-        "duration": "1:31",
-        "thumb": "videos/kawase_petroclival_meningioma_cover.jpg",
-        "poster": "videos/kawase_petroclival_meningioma_cover.jpg"
+        "url": "https://gcore.jsdelivr.net/gh/cenbo2023-ui/cenbo2023-ui.github.io@a90a9a288c64c7ec71796e70face62bf47439b8a/videos/hls/chordoma_resection/index.m3u8",
+        "hls": true,
+        "desc": "斜坡区脊索瘤神经内镜经鼻切除术。视频包含术前影像资料与术中内镜操作视野，展示肿瘤显露与分块切除过程。本站自托管 1080p 高清视频（HLS 流 + CDN 加速，电脑与手机端均可流畅播放）。",
+        "date": "2026-12-25",
+        "duration": "3:52",
+        "thumb": "https://gcore.jsdelivr.net/gh/cenbo2023-ui/cenbo2023-ui.github.io@a90a9a288c64c7ec71796e70face62bf47439b8a/videos/hls/chordoma_resection/chordoma_poster.jpg",
+        "poster": "https://gcore.jsdelivr.net/gh/cenbo2023-ui/cenbo2023-ui.github.io@a90a9a288c64c7ec71796e70face62bf47439b8a/videos/hls/chordoma_resection/chordoma_poster.jpg"
     }
 ]
